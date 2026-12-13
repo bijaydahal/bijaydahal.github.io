@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Clocks In · AI at Work, December 2026 · Bijay Dahal</title>
+<meta name="description" content="AI at Work newsletter, December 2026: how AI agents went to work in healthcare, retail and financial services. By Bijay Dahal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --ink:#14213D; --muted:#56607A; --rule:#DCE0E8;
+  --accent:#2F6FB5; --warm:#C9711F; --soft:#EDF2F9;
+  --sans:"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0F1626; --surface:#162036; --ink:#E7ECF5; --muted:#9AA6BE; --rule:#2A3550;
+    --accent:#7FAEE6; --warm:#E9A25E; --soft:#1B2740; color-scheme:dark}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 var(--serif);-webkit-font-smoothing:antialiased;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3,.sans{font-family:var(--sans)}
+.wrap{max-width:760px;margin:0 auto;padding:0 1.5rem}
+
+/* Top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.25rem 0;border-bottom:1px solid var(--rule);font:500 .92rem var(--sans)}
+.bar a{text-decoration:none}
+.bar .back{color:var(--muted)}
+.bar .back:hover{color:var(--ink)}
+
+/* Masthead */
+.mast{padding:3rem 0 2rem;border-bottom:3px double var(--ink)}
+.kicker{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font:600 .78rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1.25rem}
+.kicker span:last-child{color:var(--muted)}
+.mast h1{font-weight:700;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.04;letter-spacing:-.025em;margin:0 0 1rem}
+.dek{font-size:1.2rem;line-height:1.5;color:var(--muted);margin:0 0 1.25rem}
+.byline{font:500 .9rem var(--sans);color:var(--muted)}
+.byline strong{color:var(--ink);font-weight:600}
+
+/* Body */
+article{padding:2.5rem 0 1rem}
+article > p{margin:0 0 1.15rem}
+.lead::first-letter{float:left;font:700 3.4rem/.85 var(--sans);margin:.35rem .5rem 0 0;color:var(--accent)}
+h2{font-size:1.55rem;line-height:1.2;letter-spacing:-.015em;margin:3rem 0 1rem;padding-top:1rem;border-top:2px solid var(--ink)}
+h2 .tag{display:block;font:600 .75rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--warm);margin-bottom:.6rem}
+ul.rel{list-style:none;padding:0;margin:0 0 1.5rem}
+ul.rel li{padding:.9rem 0 .9rem 1rem;border-left:3px solid var(--rule);margin-bottom:.6rem}
+ul.rel li strong{font-family:var(--sans);font-weight:600}
+.cite{color:var(--muted);font-size:.9em}
+.box{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:1.1rem 1.3rem;margin:1.25rem 0}
+.box h3{font:600 .8rem/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 .6rem}
+.box.catch h3{color:var(--warm)}
+.box p{margin:0}
+.box p + p{margin-top:.7rem}
+
+/* Table */
+.tbl{overflow-x:auto;margin:1.25rem 0 0}
+table{width:100%;border-collapse:collapse;font:400 .92rem/1.45 var(--sans)}
+th,td{text-align:left;vertical-align:top;padding:.75rem .8rem;border-bottom:1px solid var(--rule)}
+thead th{font-weight:600;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink)}
+tbody th{font-weight:600;white-space:nowrap}
+td:last-child{color:var(--muted)}
+
+/* Chart */
+.chart{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:1.5rem;margin:1.5rem 0;font-family:var(--sans)}
+.chart h3{font-size:1.05rem;line-height:1.3;margin:0 0 .3rem}
+.chart .sub{font-size:.85rem;color:var(--muted);margin:0 0 1.1rem}
+.row{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr) 3.4rem;gap:.75rem;align-items:center;font-size:.88rem;padding:.35rem 0}
+.row small{display:block;color:var(--muted);font-size:.78rem}
+.row .t{height:16px}
+.row .t b{display:block;height:100%;background:var(--rule);border-radius:2px}
+.row.hi .t b{background:var(--accent)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.row.hi .v{color:var(--ink);font-weight:600}
+.chart .src{font-size:.78rem;color:var(--muted);margin:1rem 0 0}
+@media (max-width:540px){.chart{padding:1.1rem}.row{grid-template-columns:minmax(0,1fr) 3.2rem}.row .lab{grid-column:1/-1}}
+
+ul.dec{padding-left:1.2rem;margin:0 0 1.15rem}
+ul.dec li{margin-bottom:.5rem}
+ul.dec strong{font-family:var(--sans);font-weight:600}
+
+.bottom{background:var(--ink);color:var(--bg);border-radius:10px;padding:1.6rem 1.6rem 1.4rem;margin:3rem 0 1.5rem}
+.bottom h2{border:0;padding:0;margin:0 0 .75rem;color:var(--bg)}
+.bottom p{margin:0 0 .9rem}
+.bottom p:last-child{margin:0}
+.signoff{font:italic 400 1.1rem var(--serif);margin:1.5rem 0}
+.disc{font:400 .88rem/1.55 var(--sans);color:var(--muted);border-top:1px solid var(--rule);padding-top:1rem;margin-top:2rem}
+
+ol.refs{margin:0;padding-left:1.3rem;font:400 .84rem/1.55 var(--sans);color:var(--muted)}
+ol.refs li{margin-bottom:.6rem}
+ol.refs em{color:var(--ink)}
+ol.refs a{word-break:break-word}
+
+footer{border-top:2px solid var(--ink);margin-top:3rem;padding:1.5rem 0 3rem;font:500 .92rem var(--sans);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer a{text-decoration:none}
+@media print{.bar,footer .dl{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="bar">
+  <a class="back" href="index.html#newsletter">← Back to portfolio</a>
+  <a href="assets/AI_at_Work_December_2026_Newsletter.docx" download>Download (.docx)</a>
+</div>
+
+<header class="mast">
+  <div class="kicker"><span>AI at Work</span><span>December 2026 edition</span></div>
+  <h1>AI Clocks In: How Agents Went to Work This Holiday Season</h1>
+  <p class="dek">AI agents bought holiday gifts, caught errors in medical paperwork and answered bankers’ loan questions in seconds. Here is what changed in healthcare, retail and finance, and what it means for decisions.</p>
+  <p class="byline">By <strong>Bijay Dahal</strong> · December 13, 2026</p>
+</header>
+
+<article>
+  <p class="lead">Hello again, subscribers. While 2025 was the year that AI learned how to speak, late 2026 has seen the rise of AI “agents” doing real work. Over the last month, AI agents have bought Christmas presents, spotted mistakes in medical forms, and provided bankers with answers on their loans within seconds.</p>
+  <p>An AI agent is software that can take actions for you, not just answer questions. This could involve comparing products and completing a purchase, as well as drafting documents and validating them against a rulebook. This issue examines current applications of AI agents in business settings and what effect they have on decision-making.</p>
+
+  <h2><span class="tag">At a glance</span>This month’s three industries</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th scope="col">Industry</th><th scope="col">What AI is doing now</th><th scope="col">Featured releases (Nov–Dec 2026)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Healthcare</th><td>Cutting paperwork and supporting clinical decisions</td><td>Doximity PayerProof, OpenEvidence Enterprise, Google MedGemma 2</td></tr>
+        <tr><th scope="row">Retail &amp; e-commerce</th><td>Shopping, comparing and checking out for customers</td><td>Salesforce Agentforce shopper agents, ChatGPT Wallet, Walmart + Meta Muse, Poppy protocol</td></tr>
+        <tr><th scope="row">Financial services</th><td>Answering questions from a firm’s own data and handling payments</td><td>Databricks Genie for Financial Services, Intuit QuickBooks in Claude, GoCardless + helloBill</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2><span class="tag">Healthcare</span>Less paperwork, faster answers</h2>
+  <p>Healthcare’s newest AI tools target the administrative load that slows care down. Three December launches show how.</p>
+  <ul class="rel">
+    <li><strong>Doximity PayerProof</strong> is a free plugin that works with Doximity’s AI scribe software. It lets a physician check a medical note for gaps against the coverage guidelines of nine US insurance companies before writing the prior authorization letter. <span class="cite">(HIStalk, n.d.)</span></li>
+    <li><strong>OpenEvidence Enterprise</strong> brings OpenEvidence’s clinical decision support software to all US healthcare facilities and practices. It works with any certified EHR software and has zero licensing and implementation costs. <span class="cite">(HIStalk, n.d.)</span></li>
+    <li><strong>Google MedGemma 2</strong> (released December 3) is an open model family that developers can build clinical tools on. Those tools can query EHRs, calculate clinical scores and cite hospital guidelines. A small version runs offline on phones and laptops. <span class="cite">(AI Agent Store, n.d.)</span></li>
+  </ul>
+  <div class="box">
+    <h3>Impact on processes and decisions</h3>
+    <p>Prior authorization is a common cause of delayed care. PayerProof moves the payer’s policy into the drafting stage, so problems are caught before the request is submitted rather than weeks after. OpenEvidence removes the cost barrier, making it accessible to small providers. MedGemma 2’s on-device version lets clinics run AI locally.</p>
+  </div>
+  <div class="box catch">
+    <h3>The catch</h3>
+    <p>Speed only helps if the answers are right. In the same weeks, MDCalc launched CrossCover, an independent safety check that sits between clinicians and their AI tools. Two-thirds of healthcare organizations also report no completed board-level AI policy <span class="cite">(Eastwood, 2026)</span>. Governance is lagging the tools.</p>
+  </div>
+
+  <h2><span class="tag">Retail &amp; e-commerce</span>The first agentic holiday season</h2>
+  <p>Retail is where AI agents went mainstream this quarter. Salesforce estimates that AI and agents drove about $77.5 billion of online spending during Cyber Week globally, roughly 1 out of every $4. <span class="cite">(Salesforce, 2026)</span></p>
+  <ul class="rel">
+    <li><strong>Salesforce Agentforce</strong> powers on-site shopper agents for brands including SharkNinja, L’Oréal and Crocs. One in three retailers now has an on-site shopper agent running on its website. <span class="cite">(Salesforce, 2026)</span></li>
+    <li><strong>ChatGPT Wallet</strong> (OpenAI, November) lets the agent pay through the retailer’s own checkout. Google started rolling out similar checkout features in Gemini and AI Mode. <span class="cite">(Scanlon, 2026)</span></li>
+    <li><strong>Walmart + Meta Muse:</strong> before Thanksgiving, Walmart let Meta’s personal agent browse its deals, build a cart and make purchases. Customers can cap what the agent spends at $50, $100 or $200. Amazon took a different route and banned Muse from its site.</li>
+    <li><strong>Poppy, the Personal Agent Protocol</strong> (Sierra and Meta; v1.0 on November 13) gives agents a standard “menu” of a store’s services. Shopify stores generate it automatically.</li>
+  </ul>
+  <div class="box">
+    <h3>Impact on processes and decisions</h3>
+    <p>Stores now serve two customers: the shopper and the shopper’s agent. Product information, prices and stock must be machine-readable, or the agent won’t even enter the store. Strategy is splitting too. Walmart treats outside agents as another sales channel, while Amazon protects its store and advertising business.</p>
+  </div>
+
+  <h2><span class="tag">Financial services</span>AI that knows the books</h2>
+  <p>Banks and insurers face strict audit rules, so their AI releases focus on answers that can be traced and payments that customers approve.</p>
+  <ul class="rel">
+    <li><strong>Databricks Genie for Financial Services</strong> (December 11) connects AI to the firm’s own data across credit risk, treasury, anti-money laundering, insurance underwriting and investment research. Every answer traces back to its source. Databricks says loan-performance analysis that took days now takes seconds. Early adopters include Aon, The Standard and Banco Bradesco. <span class="cite">(Lagonsin, n.d.)</span></li>
+    <li><strong>Intuit QuickBooks in Claude:</strong> for the first time, Intuit let an outside AI edit a company’s general ledger. Owners can categorize costs, match invoices to payments and check whether there is enough cash for payroll. More than 85,000 companies tried it, and 80 percent came back. <span class="cite">(Kriaris, 2026)</span></li>
+    <li><strong>GoCardless + helloBill</strong> lets UK customers pay bills through an AI assistant, starting with energy bills. Each payment is approved in the customer’s banking app. <span class="cite">(Kriaris, 2026)</span></li>
+  </ul>
+  <div class="box">
+    <h3>Impact on processes and decisions</h3>
+    <p>Lending, investment and compliance decisions can start from a plain question instead of waiting for an analyst’s report. Small firms get bookkeeping support that used to require an accountant.</p>
+  </div>
+  <div class="box catch">
+    <h3>The catch</h3>
+    <p>The key question is liability. Major banks including JPMorgan, Wells Fargo, Citi and Bank of America have changed their terms so customers are responsible for losses caused by AI agents connected to their accounts. <span class="cite">(Kriaris, 2026)</span></p>
+  </div>
+
+  <h2><span class="tag">Use case in focus</span>Agentic commerce</h2>
+  <p>Of this month’s applications, AI shopping agents have the clearest measured business impact. Shoppers who arrive through AI tools buy more often and spend more per visit than other shoppers.</p>
+
+  <figure class="chart" role="img" aria-label="Bar chart: how much higher each measure was for AI-assisted shoppers than for shoppers not using AI, holiday 2026. Revenue per visit plus 103 percent, purchase conversion rate plus 72 percent, likelihood to add to cart plus 67 percent (Adobe, AI-referred visits). Spend by users of a brand agent plus 54 percent, spend at checkout plus 27 percent (Salesforce, Cyber Week).">
+    <h3>AI-assisted shoppers bring in about twice the revenue per visit</h3>
+    <p class="sub">How much higher each measure was than for shoppers not using AI, holiday 2026</p>
+    <div class="row hi"><span class="lab">Revenue per visit<small>Adobe, AI-referred visits</small></span><span class="t"><b style="width:100%"></b></span><span class="v">+103%</span></div>
+    <div class="row"><span class="lab">Purchase conversion rate<small>Adobe, AI-referred visits</small></span><span class="t"><b style="width:70%"></b></span><span class="v">+72%</span></div>
+    <div class="row"><span class="lab">Likelihood to add to cart<small>Adobe, AI-referred visits</small></span><span class="t"><b style="width:65%"></b></span><span class="v">+67%</span></div>
+    <div class="row"><span class="lab">Spend by users of a brand agent<small>Salesforce, Cyber Week</small></span><span class="t"><b style="width:52.4%"></b></span><span class="v">+54%</span></div>
+    <div class="row"><span class="lab">Spend at checkout<small>Salesforce, Cyber Week</small></span><span class="t"><b style="width:26.2%"></b></span><span class="v">+27%</span></div>
+    <p class="src">Sources: Adobe via Forbes (Schmelzer, 2026), Cyber Monday 2026; Salesforce (2026), Cyber Week 2026.</p>
+  </figure>
+
+  <p><strong class="sans">How it works.</strong> The agent does the comparison shopping a person would normally skip. It knows ahead of time what it is looking for, so more visits end in a purchase. For retail operations, three kinds of decisions change:</p>
+  <ul class="dec">
+    <li><strong>Marketing:</strong> budgets shift from search ads toward well-structured product information that agents can understand.</li>
+    <li><strong>Merchandising:</strong> pricing and inventory must be accurate in real time, because the agent compares in real time.</li>
+    <li><strong>Risk management:</strong> spending caps (Walmart) and approval of each purchase (ChatGPT Wallet with JPMorgan).</li>
+  </ul>
+  <div class="box catch">
+    <h3>Factors to consider</h3>
+    <p>Adobe’s figures count shoppers who clicked through from AI tools, not purchases agents made on their own. AI still accounts for a small share of all purchases: only one in five shoppers started Cyber Week using AI.</p>
+  </div>
+  <p><strong class="sans">Future potential.</strong> Open standards such as Poppy and Google’s Universal Commerce Protocol could let agents shop at any store, the same way the web works in any browser. The same shift is already under way in banking and bill payments. The next competitive advantage may be how easily your systems can talk to an agent.</p>
+
+  <section class="bottom">
+    <h2>The bottom line</h2>
+    <p>In all three industries, AI has shifted from helping people to acting on their behalf. Doctors get paperwork checked before it goes out, shoppers hand checkout to an agent, and bankers question the books in plain language.</p>
+    <p>The companies benefiting most have one thing in common: they made their data and policies machine-readable, and kept a person in charge when the stakes are high. Safety checks, spending limits and liability rules will set the pace from here.</p>
+  </section>
+
+  <p class="signoff">See you next month.<br>— Bijay</p>
+
+  <p class="disc"><strong>AI use disclosure:</strong> I used Claude to help gather sources and organize my first draft. I then checked the facts against the sources listed below.</p>
+
+  <h2><span class="tag">Sources</span>References</h2>
+  <ol class="refs">
+    <li>Eastwood, B. (2026, December 6). Bonus features – December 6, 2026 – 75% of PCPs say AI is necessary for financial and operational stability, two-thirds of healthcare orgs lack a completed board-level AI policy, plus 27 other stories. <em>Healthcare IT Today.</em> <a href="https://www.healthcareittoday.com/2026/12/06/bonus-features-december-6-2026-75-of-pcps-say-ai-is-necessary-for-financial-and-operational-stability-two-thirds-of-healthcare-orgs-lack-a-completed-board-level-ai-policy-plus-2/">https://www.healthcareittoday.com/2026/12/06/bonus-features-december-6-2026-75-of-pcps-say-ai-is-necessary-for-financial-and-operational-stability-two-thirds-of-healthcare-orgs-lack-a-completed-board-level-ai-policy-plus-2/</a></li>
+    <li><em>Healthcare agentic AI news – Week ending 2026-12-08 (Detailed).</em> (n.d.). AI Agent Store. Retrieved December 13, 2026, from <a href="https://aiagentstore.ai/ai-agent-news/topic/healthcare/2026-12-08/detailed">https://aiagentstore.ai/ai-agent-news/topic/healthcare/2026-12-08/detailed</a></li>
+    <li><em>Healthcare AI news 12/9/26.</em> (n.d.). HIStalk. Retrieved December 13, 2026, from <a href="https://histalk2.com/2026/12/09/healthcare-ai-news-12-9-26/">https://histalk2.com/2026/12/09/healthcare-ai-news-12-9-26/</a></li>
+    <li>Kriaris, P. (2026, December 9). Behind Fintech – Daily / 09 December 2026. <em>Behind Fintech.</em> <a href="https://behindfintech.substack.com/p/behind-fintech-daily-09-december">https://behindfintech.substack.com/p/behind-fintech-daily-09-december</a></li>
+    <li>Lagonsin, J. G. (n.d.). Databricks launches AI tool for financial services. <em>IT Brief New Zealand.</em> Retrieved December 13, 2026, from <a href="https://itbrief.co.nz/story/databricks-launches-ai-tool-for-financial-services">https://itbrief.co.nz/story/databricks-launches-ai-tool-for-financial-services</a></li>
+    <li>Salesforce. (2026, December 3). <em>The first agentic holiday season: How shoppers and brands teamed up with AI agents to drive record Cyber Week.</em> <a href="https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/">https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/</a></li>
+    <li>Scanlon, K. (2026, November 19). In graphic detail: Welcome to the agentic commerce quarter. <em>Modern Retail.</em> <a href="https://www.modernretail.co/technology/in-graphic-detail-welcome-to-the-agentic-commerce-quarter/">https://www.modernretail.co/technology/in-graphic-detail-welcome-to-the-agentic-commerce-quarter/</a></li>
+    <li>Schmelzer, R. (n.d.). AI is changing the economics of creativity. Who benefits? <em>Forbes.</em> Retrieved December 13, 2026, from <a href="https://www.forbes.com/sites/ronschmelzer/2026/11/10/ai-is-changing-the-economics-of-creativity-who-benefits/">https://www.forbes.com/sites/ronschmelzer/2026/11/10/ai-is-changing-the-economics-of-creativity-who-benefits/</a></li>
+  </ol>
+</article>
+
+<footer>
+  <a href="index.html#newsletter">← Back to portfolio</a>
+  <a href="mailto:bijayraj.dahal@gmail.com">bijayraj.dahal@gmail.com</a>
+</footer>
+
+</div>
+</body>
+</html>
